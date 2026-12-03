@@ -1,0 +1,3 @@
+# Alternative to scheduler.py: run every 5 minutes with cron.
+# Edit with `crontab -e`, replace /path/to with your real path.
+*/5 * * * * cd /path/to/ml-batch-pipeline && /path/to/venv/bin/python batch_predict.py >> batch.log 2>&1
