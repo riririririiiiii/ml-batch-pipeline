@@ -24,7 +24,6 @@ def main() -> None:
             run_batch()
         except Exception:
             log.exception("Batch run failed, will retry on next tick")
-        # sleep the remainder of the interval; wakes up immediately on Ctrl+C
         stop.wait(max(0.0, INTERVAL_SECONDS - (time.monotonic() - started)))
     log.info("Scheduler stopped")
 

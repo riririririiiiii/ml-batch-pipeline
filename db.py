@@ -1,4 +1,3 @@
-"""Database helpers shared by all scripts."""
 import sqlite3
 from pathlib import Path
 
@@ -6,7 +5,6 @@ from config import DB_PATH, FEATURES
 
 
 def connect(db_path: Path = DB_PATH) -> sqlite3.Connection:
-    # timeout: wait if another process (e.g. cron + scheduler) holds the lock
     conn = sqlite3.connect(db_path, timeout=30)
     conn.execute("PRAGMA foreign_keys = ON")
     return conn

@@ -1,4 +1,3 @@
-"""Train and save the model (or drop in your Practical Task 6 model instead)."""
 import sys
 
 import joblib

@@ -1,4 +1,3 @@
-"""Create tables input_data and predictions and load the CSV into input_data."""
 import sys
 
 import pandas as pd

@@ -1,4 +1,3 @@
-"""Batch prediction job: read new rows -> predict -> write to predictions."""
 import logging
 import sys
 from datetime import datetime, timezone
@@ -26,19 +25,16 @@ def run_batch(db_path=DB_PATH, model_path=MODEL_PATH) -> int:
     Returns the number of predictions written. Safe to run repeatedly and
     concurrently: already predicted rows are skipped (INSERT OR IGNORE).
     """
-    # 1. connect to the database
     conn = connect(db_path)
     try:
         if not tables_exist(conn):
             raise RuntimeError("Tables not found. Run `python init_db.py` first.")
 
-        # 2. read input data (only rows without a prediction)
         df = pd.read_sql_query(SELECT_NEW, conn)
         if df.empty:
             log.info("No new rows to predict")
             return 0
 
-        # rows with missing feature values cannot be scored
         bad = df[FEATURES].isna().any(axis=1)
         if bad.any():
             log.warning("Skipping %d rows with missing values: ids=%s",
@@ -47,14 +43,12 @@ def run_batch(db_path=DB_PATH, model_path=MODEL_PATH) -> int:
             if df.empty:
                 return 0
 
-        # 3. load the trained model
         if not model_path.exists():
             raise FileNotFoundError(
                 f"Model not found: {model_path}. Run `python train_model.py` first."
             )
         model = joblib.load(model_path)
 
-        # 4 + 5. generate predictions and write them, chunk by chunk
         written = 0
         ts = datetime.now(timezone.utc).isoformat(timespec="seconds")
         for start in range(0, len(df), CHUNK_SIZE):
@@ -81,7 +75,7 @@ def main() -> int:
         run_batch()
     except Exception:
         log.exception("Batch run failed")
-        return 1  # non-zero exit code is visible to cron / monitoring
+        return 1  
     return 0
 
 

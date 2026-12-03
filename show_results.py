@@ -1,4 +1,3 @@
-"""Quick look at the database state."""
 from db import connect
 
 with connect() as c:

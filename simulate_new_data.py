@@ -1,4 +1,3 @@
-"""Simulate new incoming data: insert N rows sampled from the dataset."""
 import argparse
 
 import pandas as pd
