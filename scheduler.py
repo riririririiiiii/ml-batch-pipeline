@@ -1,4 +1,3 @@
-"""Pure-Python scheduler: runs the batch job every INTERVAL_SECONDS."""
 import logging
 import signal
 import threading
