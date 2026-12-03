@@ -1,4 +1,4 @@
-﻿# Practical Task 7: Batch Prediction Pipeline
+# Practical Task 7: Batch Prediction Pipeline
 
 Simulation of a real-world batch ML system: **database -> model -> predictions -> schedule**.
 Dataset and model come from Practical Task 6 (heart failure clinical records, `DEATH_EVENT`).
